@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skibidi Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f1a;
+      color: #e0e0ff;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 2rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+      text-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-top: 0.5rem;
+    }
+
+    .dns {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #00cc99;
+    }
+
+    .dns a {
+      color: #00ffcc;
+      text-decoration: underline;
+    }
+
+    /* Easter Egg Modal */
+    .easter-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .easter-modal.show {
+      display: flex;
+    }
+
+    .easter-modal h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ff00aa;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .easter-modal a {
+      color: #00ffcc;
+      font-size: 1.1rem;
+      text-decoration: underline;
+    }
+
+    .close-easter {
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.5rem;
+      background: #ff00aa;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    main {
+      margin-top: 3rem;
+    }
+
+    .section {
+      background: rgba(20, 20, 40, 0.6);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    h1, h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #00ffcc;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #ccc;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      margin: 0.7rem 0.5rem 0.7rem 0;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .btn-install {
+      background: linear-gradient(135deg, #00ff88, #00cc66);
+      color: #000;
+    }
+
+    .btn-apk {
+      background: linear-gradient(135deg, #ff00aa, #cc0066);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .blog-credit {
+      font-size: 0.9rem;
+      color: #888;
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .blog-credit a {
+      color: #00cc99;
+    }
+
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feature {
+      background: rgba(30, 30, 60, 0.5);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 204, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature h3 {
+      color: #00ffcc;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Installation Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .step {
+      background: rgba(40, 40, 80, 0.4);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid #00ffcc;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: #00ffcc;
+      color: #000;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #00cc99;
+    }
+
+    @media (max-width: 768px) {
+      .logo { font-size: 2.2rem; }
+      .section { padding: 1.8rem; }
+      .btn { display: block; width: 100%; margin: 0.7rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Easter Egg Modal -->
+  <div id="easterModal" class="easter-modal">
+    <h2>🕵️ Easter Egg Found!</h2>
+    <p>You discovered the secret Skibidi Config Panel!</p>
+    <a href="https://skibiditech.co/mobileconfig.php" target="_blank">
+      Open Secret Config → https://skibiditech.co/mobileconfig.php
+    </a>
+    <br><br>
+    <button class="close-easter" onclick="document.getElementById('easterModal').classList.remove('show')">
+      Close
+    </button>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="logo" id="logo">Skibidi Tech</div>
+      <p class="tagline">Your go-to channel for tech tutorials, reviews, and more!</p>
+      <p class="dns">
+        DNS: <a href="https://skibiditech.co" target="_blank">https://skibiditech.co</a>
+      </p>
+    </header>
+
+    <main>
+
+      <!-- SkibX Executor Section -->
+      <section class="section">
+        <h1>SkibX Executor</h1>
+        <p style="text-align:center; font-size:1.1rem;">
+          Enhance your Roblox gameplay with scripting
+        </p>
+
+        <div style="text-align:center; margin: 2rem 0;">
+          <a href="itms-services://?action=download-manifest&url=https://skibx.com/ota.plist" 
+             class="btn btn-install" style="font-size:1.1rem;">
+            [ Direct Install ]
+          </a>
+          <a href="https://www.mediafire.com/file/0zy0auo5qbzowwc/SkibX-2.697.926.apk/file" 
+             class="btn btn-apk" target="_blank" style="font-size:1.1rem;">
+            [ Download APK ]
+          </a>
+        </div>
+
+        <p class="blog-credit">
+          [ <a href="#" target="_blank">blog</a> ] Thanks to <strong>Delta</strong> for powering this Executor
+        </p>
+
+        <!-- Installation Guide -->
+        <h2>Installation Guide</h2>
+        <p>Get started with SkibX in just four simple steps</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Download Roblox Mobile App</h3>
+            <p>Make sure you have the latest Roblox app installed on your iOS device from the App Store.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Open SkibX Config</h3>
+            <p>After downloading SkibX, open the configuration panel from your iOS home screen.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Connect to Roblox</h3>
+            <p>Sign in with your Roblox account to link SkibX securely to your profile.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Enable Features</h3>
+            <p>Customize which SkibX features you want to use with Roblox mobile.</p>
+          </div>
+        </div>
+
+        <!-- Key Features -->
+        <h2 style="margin-top: 2.5rem;">Key Features</h2>
+        <p>Powerful tools designed for mobile excellence</p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Enhanced Controls</h3>
+            <p>Better touch controls optimized for mobile gameplay</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🔧</div>
+            <h3>Mobile Editor</h3>
+            <p>Create and edit your Roblox games on the go</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <h3>Performance Boost</h3>
+            <p>Optimized rendering for smoother gameplay</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure Login</h3>
+            <p>Enhanced account protection features</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>© 2025 Skibidi Tech | <a href="https://skibiditech.co" target="_blank">skibiditech.co</a></p>
+    </footer>
+
+  </div>
+
+  <!-- Easter Egg Script -->
+  <script>
+    let pressTimer;
+    const logo = document.getElementById('logo');
+    const modal = document.getElementById('easterModal');
+
+    logo.addEventListener('mousedown', () => {
+      pressTimer = setTimeout(() => {
+        modal.classList.add('show');
+      }, 2000);
+    });
+
+    logo.addEventListener('mouseup', () => clearTimeout(pressTimer));
+    logo.addEventListener('mouseleave', () => clearTimeout(pressTimer));
+    logo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      pressTimer = setTimeout(() => {
+        modal.classList.add('show');
+      }, 2000);
+    });
+    logo.addEventListener('touchend', () => clearTimeout(pressTimer));
+  </script>
+
+</body>
+</html>
